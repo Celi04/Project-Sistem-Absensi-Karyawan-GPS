@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="YXdrSEmsnEGXQ7ORYkwbSeCizWqKQSs3TeurqrsQ">
+
+  <title>Absensi Karyawan</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+  <!-- Scripts -->
+  <link rel="preload" as="style" href="http://127.0.0.1:8000/build/assets/app-B2A-erfi.css" /><link rel="modulepreload" href="http://127.0.0.1:8000/build/assets/app-0o1AOg_t.js" /><link rel="stylesheet" href="http://127.0.0.1:8000/build/assets/app-B2A-erfi.css" data-navigate-track="reload" /><script type="module" src="http://127.0.0.1:8000/build/assets/app-0o1AOg_t.js" data-navigate-track="reload"></script>
+  <!-- Styles -->
+  <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}</style>
+</head>
+
+<body class="font-sans antialiased">
+  <div class="font-sans text-gray-900 antialiased dark:text-gray-100">
+
+    <div class="absolute right-4 top-4">
+      <div @keydown.window.tab="toggle" class="flex items-center justify-center space-x-2" x-data="">
+  <input id="theme-switcher" type="checkbox" name="switch" class="hidden" :checked="$store.darkMode.on">
+
+  <button type="button" @click="$store.darkMode.toggle()"
+    class="inline-flex items-center justify-center rounded-md p-2 text-gray-400 transition duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-500 focus:outline-none dark:hover:bg-gray-700 dark:hover:text-gray-300">
+    <svg x-show="$store.darkMode.on" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+</svg>    <svg x-show="!$store.darkMode.on" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+</svg>  </button>
+</div>
+    </div>
+
+    <div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-riau-100 via-riau-50 to-white py-12">
+      <div class="min-h-screen flex items-center justify-center bg-white py-12">
+    <div class="w-full max-w-lg mx-auto bg-riau-50 border border-riau-100 shadow-lg rounded-xl overflow-hidden">
+        <div class="h-3 w-full bg-riau-50 rounded-t-xl"></div>
+        <div class="px-10 py-10">
+            <div class="flex items-center justify-center mb-4">
+                <a href="/" class="inline-block text-center" aria-label="Logo Riau Petualang">
+    
+    <svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false">
+        <defs>
+            <style>
+                .rp-text { font: 700 7px/1 "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; letter-spacing: 0.06em; }
+            </style>
+        </defs>
+        <circle cx="48" cy="48" r="46" fill="#93A52C" />
+        <!-- white triangle centered -->
+        <polygon points="48,24 60,50 36,50" fill="#ffffff" />
+        <!-- small text centered under triangle -->
+        <text x="48" y="66" text-anchor="middle" fill="#ffffff" class="rp-text">RIAU PETUALANG</text>
+    </svg>
+</a>
+            </div>
+            <div class="text-center mb-5 text-xl font-semibold text-riau-800">Login</div>
+            <div class="mt-2">
+                <form method="POST" action="http://127.0.0.1:8000/login">
+      <input type="hidden" name="_token" value="YXdrSEmsnEGXQ7ORYkwbSeCizWqKQSs3TeurqrsQ" autocomplete="off">
+      <div class="mx-auto w-full max-w-md">
+        <div class="mb-6">
+          <label for="email" class="block text-sm text-gray-700 mb-3">Email atau Username</label>
+          <input  class="border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm dark:[color-scheme:dark] mt-1 block w-full bg-riau-50 rounded-lg px-4 py-3 border border-transparent focus:border-riau-300 placeholder-gray-500" id="email" placeholder="Masukkan email anda" type="text" name="email" required="required" autofocus="autofocus" autocomplete="username">
+        </div>
+
+        <div class="mb-6">
+          <label for="password" class="block text-sm text-gray-700 mb-3">Kata Sandi</label>
+          <input  class="border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm dark:[color-scheme:dark] mt-1 block w-full bg-riau-50 rounded-lg px-4 py-3 border border-transparent focus:border-riau-300 placeholder-gray-500" id="password" placeholder="Masukkan kata sandi" type="password" name="password" required="required" autocomplete="current-password">
+        </div>
+
+        <div class="mb-5 flex items-center justify-start">
+          <label for="remember_me" class="flex items-center">
+            <input type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" id="remember_me" name="remember" checked="checked">
+            <span class="ms-2 text-sm text-gray-600">Ingat saya</span>
+          </label>
+        </div>
+
+        <div class="mt-8">
+          <button type="submit" class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-bold text-base text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-olive/40 focus:ring-offset-2 disabled:opacity-50 transition ease-in-out duration-150 shadow-md relative z-[9999] min-h-[48px] bg-olive w-full py-3 text-base font-bold" aria-label="Login">
+    <span class="leading-none text-white whitespace-nowrap font-bold">Login</span>
+  </button>
+        </div>
+
+
+
+        <div class="mt-6 text-left">
+                      <a class="text-sm text-gray-600 underline hover:text-gray-900" href="http://127.0.0.1:8000/forgot-password">Lupa kata sandi Anda?</a>
+                  </div>
+      </div>
+    </form>
+            </div>
+        </div>
+        <div class="px-6 pb-6 text-center text-xs text-gray-400">© 2026 Absensi Karyawan. All rights reserved.</div>
+    </div>
+</div>
+    </div>
+  </div>
+
+  <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:8000/livewire/livewire.js?id=c4fc8c5d"   data-csrf="YXdrSEmsnEGXQ7ORYkwbSeCizWqKQSs3TeurqrsQ" data-update-uri="/livewire/update" data-navigate-once="true"></script>
+</body>
+
+</html>
